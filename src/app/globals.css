@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  /* Paleta "Petróleo & Branco" — identidade visual do PAR (ver docs/design-system.md) */
+  --color-primary: #1f5c5c;
+  --color-primary-hover: #17494a;
+  --color-accent: #3d8b8b;
+  --color-accent-soft: #e6f0f0;
+
+  --color-background: #ffffff;
+  --color-surface: #f4f7f7;
+  --color-foreground: #1a2626;
+  --color-muted: #5b6b6b;
+  --color-border: #dde5e5;
+
+  --color-success: #2e8b57;
+  --color-success-soft: #e6f3ec;
+  --color-warning: #c99a2e;
+  --color-warning-soft: #faf1e0;
+  --color-danger: #c0392b;
+  --color-danger-soft: #fbeae8;
+
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-accent: var(--color-accent);
+  --color-accent-soft: var(--color-accent-soft);
+
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-foreground: var(--color-foreground);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+
+  --color-success: var(--color-success);
+  --color-success-soft: var(--color-success-soft);
+  --color-warning: var(--color-warning);
+  --color-warning-soft: var(--color-warning-soft);
+  --color-danger: var(--color-danger);
+  --color-danger-soft: var(--color-danger-soft);
+
+  --font-sans: var(--font-manrope);
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}

@@ -1,0 +1,37 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Perfis de usuário do sistema (ver "Perfis de usuário" em requisitos-sistema-par-pilates.md)
+enum Perfil {
+  ADMINISTRADOR
+  INSTRUTOR
+  ALUNO
+}
+
+model Usuario {
+  id        String   @id @default(cuid())
+  nome      String
+  email     String   @unique
+  senhaHash String
+  perfil    Perfil
+
+  // Preenchido apenas para o perfil ADMINISTRADOR nesta fase inicial.
+  // Pode migrar para uma entidade Estudio própria caso a validação em campo confirme multi-estúdio.
+  nomeEstudio String?
+
+  criadoEm    DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@map("usuarios")
+}
