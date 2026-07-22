@@ -22,9 +22,14 @@ enum Perfil {
 model Usuario {
   id        String   @id @default(cuid())
   nome      String
-  email     String   @unique
   senhaHash String
   perfil    Perfil
+
+  // Administrador loga com e-mail; instrutor e aluno logam com CPF (ver docs/requisitos).
+  email String? @unique
+  cpf   String? @unique
+
+  dataNascimento DateTime?
 
   // Preenchido apenas para o perfil ADMINISTRADOR nesta fase inicial.
   // Pode migrar para uma entidade Estudio própria caso a validação em campo confirme multi-estúdio.
@@ -33,5 +38,18 @@ model Usuario {
   criadoEm    DateTime @default(now())
   atualizadoEm DateTime @updatedAt
 
+  sessoes Sessao[]
+
   @@map("usuarios")
+}
+
+model Sessao {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  usuarioId String
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  criadaEm  DateTime @default(now())
+  expiraEm  DateTime
+
+  @@map("sessoes")
 }

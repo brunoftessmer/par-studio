@@ -22,10 +22,10 @@ export default function CadastroSucessoPage() {
             configurar o estúdio.
           </p>
           <Link
-            href="/cadastro"
+            href="/login"
             className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-md bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary-hover"
           >
-            Voltar
+            Ir para o login
           </Link>
         </Card>
       </div>
